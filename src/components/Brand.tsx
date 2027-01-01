@@ -18,7 +18,7 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <PinMark />
-      <span className="font-display text-2xl font-extrabold tracking-tight">Pinpoint</span>
+      <span className="font-display text-2xl font-extrabold tracking-tight">Snap The Globe</span>
     </span>
   );
 }

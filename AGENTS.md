@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Players have no accounts: a random id in an httpOnly cookie (`src/lib/game.server.ts`) identifies each phone. Why: joining must take a room code and a nickname, nothing else.
+- All game tables are locked to the server; every read and write goes through `src/lib/game.functions.ts`. Why: the answer and other players' pins must not reach a phone before the round ends.
+- Live updates are a data-free broadcast ping per room (database triggers call `ring_room`), after which each phone refetches its own view; a slow poll is the fallback. Why: phones are not signed in, so row changes are never sent to them.
+- Round scoring lives in `src/lib/scoring.ts` and is unit-tested; `reveal_round` in the database only guarantees a round ends once.
+- Location photos are CDN assets (`src/assets/places/*.asset.json`) with opaque filenames. Why: a filename must not give the place away.

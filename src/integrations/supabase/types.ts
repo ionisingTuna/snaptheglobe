@@ -14,13 +14,215 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      guesses: {
+        Row: {
+          created_at: string
+          distance_km: number
+          id: string
+          is_winner: boolean
+          lat: number
+          lng: number
+          player_id: string
+          round_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          distance_km: number
+          id?: string
+          is_winner?: boolean
+          lat: number
+          lng: number
+          player_id: string
+          round_id: string
+        }
+        Update: {
+          created_at?: string
+          distance_km?: number
+          id?: string
+          is_winner?: boolean
+          lat?: number
+          lng?: number
+          player_id?: string
+          round_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guesses_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guesses_round_id_fkey"
+            columns: ["round_id"]
+            isOneToOne: false
+            referencedRelation: "rounds"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locations: {
+        Row: {
+          country: string
+          credit: string
+          id: string
+          image_url: string
+          lat: number
+          lng: number
+          name: string
+          source_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          country: string
+          credit: string
+          id?: string
+          image_url: string
+          lat: number
+          lng: number
+          name: string
+          source_url: string
+        }
+        Update: {
+          country?: string
+          credit?: string
+          id?: string
+          image_url?: string
+          lat?: number
+          lng?: number
+          name?: string
+          source_url?: string
+        }
+        Relationships: []
+      }
+      players: {
+        Row: {
+          device_id: string
+          id: string
+          joined_at: string
+          nickname: string
+          room_id: string
+          score: number
+        }
+        ComputedFields: never
+        Insert: {
+          device_id: string
+          id?: string
+          joined_at?: string
+          nickname: string
+          room_id: string
+          score?: number
+        }
+        Update: {
+          device_id?: string
+          id?: string
+          joined_at?: string
+          nickname?: string
+          room_id?: string
+          score?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "players_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rooms: {
+        Row: {
+          code: string
+          created_at: string
+          current_round: number
+          host_player_id: string | null
+          id: string
+          round_seconds: number
+          status: string
+          total_rounds: number
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          current_round?: number
+          host_player_id?: string | null
+          id?: string
+          round_seconds?: number
+          status?: string
+          total_rounds?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          current_round?: number
+          host_player_id?: string | null
+          id?: string
+          round_seconds?: number
+          status?: string
+          total_rounds?: number
+        }
+        Relationships: []
+      }
+      rounds: {
+        Row: {
+          ends_at: string
+          id: string
+          location_id: string
+          revealed_at: string | null
+          room_id: string
+          round_number: number
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ends_at: string
+          id?: string
+          location_id: string
+          revealed_at?: string | null
+          room_id: string
+          round_number: number
+          started_at?: string
+        }
+        Update: {
+          ends_at?: string
+          id?: string
+          location_id?: string
+          revealed_at?: string | null
+          room_id?: string
+          round_number?: number
+          started_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rounds_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rounds_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      reveal_round: {
+        Args: { p_round_id: string; p_winner_player_ids: string[] }
+        Returns: boolean
+      }
+      ring_room: { Args: { p_room_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

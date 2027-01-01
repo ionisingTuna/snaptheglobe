@@ -22,9 +22,9 @@ const DESCRIPTION =
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pinpoint — guess the place, live with friends" },
+      { title: "Snap The Globe: guess the place, live with friends" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Pinpoint — guess the place, live with friends" },
+      { property: "og:title", content: "Snap The Globe: guess the place, live with friends" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

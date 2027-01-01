@@ -82,9 +82,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pinpoint — guess the place, live with friends" },
+      { title: "Snap The Globe: guess the place, live with friends" },
       { name: "description", content: "A live multiplayer game: everyone sees the same photo from somewhere in the world and drops a pin. Closest guess wins the point." },
-            { property: "og:title", content: "Pinpoint — guess the place, live with friends" },
+            { property: "og:title", content: "Snap The Globe: guess the place, live with friends" },
       { property: "og:description", content: "A live multiplayer game: everyone sees the same photo from somewhere in the world and drops a pin. Closest guess wins the point." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

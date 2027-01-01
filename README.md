@@ -1,4 +1,4 @@
-# Snap the Globe
+# Snap The Globe
 
 A live multiplayer guessing game for phones. Every player in a room gets the same random photo from somewhere in the world, everyone guesses where it was taken, and the closest guess takes the point. No accounts, no downloads: players join a room from the browser.
 

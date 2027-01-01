@@ -144,7 +144,7 @@ export function Lobby({ state }: { state: RoomState }) {
     const url = `${window.location.origin}/room/${state.code}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Join my Pinpoint game", url });
+        await navigator.share({ title: "Join my Snap The Globe game", url });
         return;
       }
       await navigator.clipboard.writeText(url);
